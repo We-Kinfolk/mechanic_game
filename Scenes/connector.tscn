@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dsua7a8xbqft8"]
+
+[ext_resource type="Texture2D" uid="uid://d4cebm6bkdagc" path="res://Assets/Star.png" id="1_mg8qn"]
+[ext_resource type="Script" uid="uid://cw134c537abos" path="res://Scripts/connector.gd" id="2_kwloq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hs83j"]
+radius = 120.06665
+
+[node name="Connector" type="Sprite2D" unique_id=1252574630]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_mg8qn")
+
+[node name="ConnectionPoint" type="Marker2D" parent="." unique_id=1530196192]
+
+[node name="ConnectorSnapZone" type="Area2D" parent="." unique_id=2102768683]
+collision_layer = 2
+collision_mask = 2
+input_pickable = false
+script = ExtResource("2_kwloq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ConnectorSnapZone" unique_id=341641759]
+position = Vector2(60, -20)
+shape = SubResource("CircleShape2D_hs83j")
+
+[connection signal="area_entered" from="ConnectorSnapZone" to="ConnectorSnapZone" method="_on_area_entered"]
+[connection signal="area_exited" from="ConnectorSnapZone" to="ConnectorSnapZone" method="_on_area_exited"]

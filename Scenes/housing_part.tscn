@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bf88bflvrr30"]
+
+[ext_resource type="Script" uid="uid://dceh4wtold0la" path="res://Scripts/housing_part.gd" id="1_3yyvr"]
+[ext_resource type="Texture2D" uid="uid://v7jidl2m0vx2" path="res://icon.svg" id="1_c74m2"]
+[ext_resource type="PackedScene" uid="uid://dsua7a8xbqft8" path="res://Scenes/connector.tscn" id="3_3yyvr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t5n7u"]
+radius = 85.09406
+
+[node name="HousingPart" type="Node2D" unique_id=236146992]
+script = ExtResource("1_3yyvr")
+
+[node name="PartBody" type="Sprite2D" parent="." unique_id=2085865337]
+texture = ExtResource("1_c74m2")
+
+[node name="Connector" parent="PartBody" unique_id=1252574630 instance=ExtResource("3_3yyvr")]
+position = Vector2(60, 0)
+
+[node name="Area2D" type="Area2D" parent="PartBody" unique_id=1327628397]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PartBody/Area2D" unique_id=1582869053]
+shape = SubResource("CircleShape2D_t5n7u")
+
+[connection signal="input_event" from="PartBody/Area2D" to="." method="_on_area_2d_click_input_event"]

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dahcynji4hu5w"]
+
+[ext_resource type="Script" uid="uid://dlos23krmoonc" path="res://Scripts/main.gd" id="1_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://bf88bflvrr30" path="res://Scenes/housing_part.tscn" id="2_bo1nx"]
+
+[node name="Main" type="Node2D" unique_id=1111888808]
+script = ExtResource("1_bo1nx")
+
+[node name="HousingPart" parent="." unique_id=236146992 instance=ExtResource("2_bo1nx")]
+position = Vector2(84, 89)
+
+[node name="HousingPart2" parent="." unique_id=1531431951 instance=ExtResource("2_bo1nx")]
+position = Vector2(688, 194)
